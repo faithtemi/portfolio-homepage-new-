@@ -1,0 +1,399 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    background-color: #ffffff;
+    font-family: 'Inter', sans-serif;
+    color: black;
+    line-height: 1.6;
+    background-color: #f8f8f8;
+}
+
+h2, h3 {
+    font-family: 'Montserrat', sans-serif; /* Heading font */
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.head{
+    background: linear-gradient(to left, #b1bef0, #1a1919);
+    color: #fff;
+    padding: 60px 0;
+    position: relative;
+    overflow: hidden; /* To contain the angled background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+}
+
+.head::after{
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 20%; /* Adjust as needed */
+    background-color: #1a1919;
+    transform: skewX(-70deg); /* Angle of the cut */
+    transform-origin: bottom right;
+    z-index: 0;
+}
+
+.container{
+    display: flex;
+    flex-wrap: wrap; /* Allows items to wrap on smaller screens */
+    align-items: center;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    z-index: 1; /* Ensure content is above the angled background */
+    position: relative;
+}
+
+.img-container{
+    flex: 0 0 300px; /* Fixed width */
+    background-color: #8992b4;
+    position: relative;
+    z-index: 2; /* Bring image slightly forward */
+    border-top-left-radius: 45%; /* Slightly rounded corners */
+    border-bottom-left-radius: 48%;
+    overflow: hidden; /* Ensure image fits rounded corners */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.img-container img{
+    width: 15rem;
+    height: 15rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+}
+
+.content-container{
+    flex: 1; /* Takes remaining space */
+    min-width: 300px; /* Minimum width before wrapping */
+    padding-left: 20px;
+    position: relative;
+    z-index: 1;
+    color: black;
+}
+
+.container h1{
+    font-family: roboto;
+    font-size: 4em;
+    margin-bottom: 50px;
+    position: absolute;
+    bottom: -150px; /* Position relative to profile image */
+    left: 40px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5); /* Shadow for readability */
+    z-index: 3;
+}
+
+.about-me-text {
+    background-color: #fff;
+    padding: 30px;
+    padding-top: 30px;
+    padding-bottom: 5px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+     /* Space from name */
+}
+
+.about-me-text h2 {
+    color: #1b5899; /* Matching primary blue */
+    margin-top: 0;
+    font-size: 1.2em;
+}
+
+.social-links{
+    margin-top: 20px;
+    text-align: right;
+}
+
+.social-links a {
+    color: #0c0c0c; /* Icon color */
+    font-size: 1.8em;
+    margin-left: 15px;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: #1b5899; /* Hover effect */
+}
+
+
+/* My Work Section */
+.my-work-section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.my-work-section h2 {
+    font-size: 2.5em;
+    margin-top: 40px;
+    margin-bottom: 10px;
+    color: #1a1919;
+    text-align: left;
+}
+
+.my-work-section h2:hover{
+    cursor: pointer;
+    transform: translateX(-5px);
+    transition: ease 0.5s;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Responsive grid */
+    gap: 30px; /* Space between cards */
+}
+
+.project-card {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 5px solid;
+    border-right: none;
+    border-left: none;
+}
+
+.project-card:hover { 
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    border: 5px solid;
+    border-left-color: #8992b4;
+    cursor: pointer;
+}
+
+.project-screenshot {
+    width: 100%;
+    height: 200px; /* Fixed height for screenshots */
+    overflow: hidden; /* Crucial: Hides any part of the image that goes outside this container */
+    position: relative;
+}
+
+.project-screenshot img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.project-details {
+    padding: 20px;
+    text-align: left;
+    flex-grow: 1; /* Allows details to fill available space */
+    display: flex;
+    flex-direction: column;
+}
+
+.project-details h3 {
+    margin-top: 0;
+    color: #007bff;
+    font-size: 1.5em;
+}
+
+.project-details p {
+    font-size: 0.95em;
+    color: #555;
+    flex-grow: 1; /* Allow description to take space */
+}
+
+.project-links {
+    margin-top: 15px;
+    text-align: right;
+}
+
+.project-links a {
+    color: #0c0c0c;
+    font-size: 1.5em;
+    margin-left: 10px;
+    transition: color 0.3s ease;
+}
+
+.project-links a:hover {
+    color: #007bff;
+}
+
+/* Contact Me Section */
+.contact-section {
+    background: linear-gradient(to left, #b1bef0, #1a1919);
+    color: #fff;
+    padding: 60px 0;
+}
+
+.contact-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.contact-info {
+    flex: 1;
+    min-width: 300px;
+    padding-right: 40px;
+}
+
+.contact-info h2 {
+    font-size: 2.5em;
+    color: #fff;
+    margin-top: 0;
+}
+
+.contact-cta {
+    font-style: italic;
+    margin-bottom: 25px;
+    font-size: 1.1em;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.contact-info p i {
+    margin-right: 10px;
+    color: #fff;
+    font-size: 1.2em;
+}
+
+.contact-social-links {
+    margin-top: 30px;
+}
+
+.contact-social-links a {
+    color: #fff;
+    font-size: 1.8em;
+    margin-right: 20px;
+    transition: color 0.3s ease;
+}
+
+.contact-social-links a:hover {
+    color: #b3d9ff; /* Lighter blue on hover */
+}
+
+.contact-image-container {
+    flex: 0 0 0 400px; /* Fixed width */
+    padding-left: 100px;
+    position: relative;
+    border-top-right-radius: 43%;
+    border-bottom-right-radius: 43%;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.contact-image {
+    display: block;
+    width: 20rem;
+    height: 20rem;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .hero-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profile-image-container {
+        margin-right: 0;
+        margin-bottom: 40px;
+    }
+
+    .about-info {
+        padding-left: 0;
+        text-align: center;
+    }
+
+    .about-info h1 {
+        position: static; /* Remove absolute positioning */
+        text-align: center;
+        margin-top: 20px; /* Add some space */
+    }
+
+    .social-links {
+        text-align: center;
+    }
+
+    .hero-section::after {
+        width: 100%;
+        transform: skewY(-5deg); /* Less aggressive skew for smaller screens */
+        transform-origin: top left;
+        height: 50%;
+        top: auto;
+        bottom: 0;
+    }
+
+    .my-work-section {
+        padding: 40px 15px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    }
+
+    .contact-content {
+        flex-direction: column-reverse; /* Image above info on small screens */
+        text-align: center;
+    }
+
+    .contact-info {
+        padding-right: 0;
+        margin-top: 30px;
+    }
+
+    .contact-image-container {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5em;
+    }
+
+    h2 {
+        font-size: 2em;
+    }
+
+    .hero-section {
+        min-height: auto;
+        padding-bottom: 100px; /* More padding at bottom to reveal skew */
+    }
+
+    .about-me-text {
+        margin-top: 30px;
+        padding: 20px;
+    }
+
+    .project-card {
+        margin-bottom: 20px;
+    }
+
+    .contact-info p {
+        justify-content: center; /* Center contact details */
+    }
+}
